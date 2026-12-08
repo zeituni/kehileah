@@ -6,6 +6,7 @@ import { log } from 'console';
 @Injectable()
 export class MailService {
   async sendRegistration(activity: Activity, data: { name: string; email: string; phone: string; className: string }) {
+    log('Preparing to send registration email for activity', activity.name, 'via mail service', process.env.SMTP_HOST, 'with user', process.env.SMTP_USER);
     if (!activity.instructorEmail || !process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
       throw new ServiceUnavailableException('שירות שליחת הדוא״ל עדיין אינו מוגדר');
     }

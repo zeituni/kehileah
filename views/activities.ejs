@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>החוגים שלנו | קהילאה</title><link rel="stylesheet" href="/kehilea-activities.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/kehilea-activities" aria-label="חוגי קהילאה - עמוד הבית"><span class="brand-mark">ק</span><span>קהילאה</span></a><a class="top-link" href="#activities">החוגים שלנו <span aria-hidden="true">↙</span></a></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> צוות × ילדים × הורים</p><h1>מתפתחים<br><em>ביחד.</em></h1><p class="hero-text">מקום להיפגש, ללמוד ולצמוח — צוות, ילדים, הורים וקהילה אחת.</p><a class="primary-button" href="#activities">לגלות את החוגים <span>↓</span></a></div>
+      <div class="hero-art"><img class="hero-image" src="/kehilea.jpeg" alt="עץ צומח במרכז מעגל של קהילה ומשפחה"></div>
+      <span class="hero-index">01 — מרחב של חיבור</span>
+    </section>
+    <section id="activities" class="activities-section">
+      <div class="section-heading"><div><p class="eyebrow">הדרך שלכם מתחילה כאן</p><h2>החוגים שלנו<span class="accent">.</span></h2></div><p class="section-note">כל פעילות היא הזדמנות<br>לגלות משהו חדש.</p></div>
+      <% if (typeof query !== 'undefined' && query.registered === '1') { %>
+      <dialog class="success-dialog" id="registration-success" aria-labelledby="registration-success-title">
+        <button class="dialog-close" type="button" aria-label="סגירה" onclick="document.getElementById('registration-success').close()">×</button>
+        <p class="eyebrow">קהילאה · רישום לחוג</p>
+        <h2 id="registration-success-title">נרשמת בהצלחה!</h2>
+        <p>שלחנו אליך הודעת אישור בדואר אלקטרוני.</p>
+        <button class="primary-button" type="button" onclick="document.getElementById('registration-success').close()">סגירה</button>
+      </dialog>
+      <script>
+        const registrationDialog = document.getElementById('registration-success');
+        if (registrationDialog && typeof registrationDialog.showModal === 'function') {
+          registrationDialog.showModal();
+          window.history.replaceState({}, '', '/kehilea-activities');
+        }
+      </script>
+      <% } %>
+      <div class="table-wrap"><table><thead><tr><th>שם החוג</th><th>מדריכ/ה</th><th>על החוג</th><th>יום ושעה</th><th>עלות</th><th></th></tr></thead><tbody>
+        <% activities.forEach((activity, index) => { %><tr><td class="activity-name"><span class="row-number"><%= String(index + 1).padStart(2, '0') %></span><%= activity.name %></td><td><%= activity.instructor %></td><td class="description"><%= activity.description %></td><td class="description"><%= activity.schedule %></td><td><%= activity.cost %></td><td><a class="register-button" href="/register/<%= encodeURIComponent(activity.id) %>">להרשמה <span>↖</span></a></td></tr><% }) %>
+      </tbody></table></div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="/kehilea-activities">קהילאה <span class="brand-mark">ק</span></a><span>צוות × ילדים × הורים</span><span>נפגשים, צומחים, ביחד.</span></footer>
+</body></html>
+

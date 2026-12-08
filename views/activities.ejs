@@ -30,8 +30,8 @@
         }
       </script>
       <% } %>
-      <div class="table-wrap"><table><thead><tr><th>שם החוג</th><th>על החוג</th><th>יום ושעה</th><th>עלות</th><th>מדריכ/ה</th><th></th></tr></thead><tbody>
-        <% activities.forEach((activity, index) => { %><tr><td class="activity-name"><span class="row-number"><%= String(index + 1).padStart(2, '0') %></span><%= activity.name %></td><td class="description"><%= activity.description %></td><td class="description"><%= activity.schedule %></td><td><%= activity.cost %></td><td><%= activity.instructor %></td><td><a class="register-button" href="/register/<%= encodeURIComponent(activity.id) %>">להרשמה <span>↖</span></a></td></tr><% }) %>
+      <div class="table-wrap"><table><thead><tr><th>שם החוג</th><th>מדריכ/ה</th><th>על החוג</th><th>יום ושעה</th><th>עלות</th><th></th></tr></thead><tbody>
+        <% activities.forEach((activity, index) => { %><tr><td class="activity-name"><span class="row-number"><%= String(index + 1).padStart(2, '0') %></span><%= activity.name %></td><td><%= activity.instructor %></td><td class="description"><%= activity.description %></td><td class="description"><%= activity.schedule %></td><td><%= activity.cost %></td><td><a class="register-button" href="/register/<%= encodeURIComponent(activity.id) %>">להרשמה <span>↖</span></a></td></tr><% }) %>
       </tbody></table></div>
     </section>
   </main>

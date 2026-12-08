@@ -11,12 +11,18 @@ export class MailService {
       throw new ServiceUnavailableException('שירות שליחת הדוא״ל עדיין אינו מוגדר');
     }
     log('Sending registration email to', activity.instructorEmail, 'for activity', activity.name);
-    const transport = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === 'true',
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-    });
+    let transport: nodemailer.Transporter;
+    try {
+      transport = nodemailer.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: process.env.SMTP_SECURE === 'true',
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      });
+    } catch (error) {
+      console.error('Failed to create SMTP transport', error);
+      throw new ServiceUnavailableException('Unable to configure email service');
+    }
     log('SMTP transport created with host', process.env.SMTP_HOST, 'and user', process.env.SMTP_USER);
     const lines = [
       `רישום חדש לחוג: ${activity.name}`,

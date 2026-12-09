@@ -1,0 +1,48 @@
+/* Responsive refinements for the activities and registration flows. */
+html, body { overflow-x: hidden; }
+img { max-width: 100%; }
+
+@media (max-width: 760px) {
+  .topbar { padding-inline: 18px; }
+  .brand { font-size: 21px; }
+  .brand-mark { width: 30px; height: 30px; font-size: 17px; }
+  .top-link { font-size: 13px; }
+  .hero { min-height: auto; padding: 38px 20px 58px; gap: 30px; }
+  .hero h1, .form-card h1 { font-size: clamp(3.5rem, 17vw, 5rem); line-height: .86; }
+  .hero-text { font-size: 17px; }
+  .hero-art { height: min(78vw, 320px); max-width: min(78vw, 320px); }
+  .hero-index { right: 20px; }
+  .activities-section { padding-inline: 18px; }
+  .section-heading h2 { font-size: clamp(2.35rem, 12vw, 3.2rem); }
+  .section-note { font-size: 14px; }
+  .table-wrap { overflow: visible; border-top: 0; }
+  table { min-width: 0; display: block; }
+  thead { display: none; }
+  tbody, tr, td { display: block; }
+  tbody { display: grid; gap: 14px; }
+  tr { padding: 17px 16px; border: 1px solid var(--line); background: var(--paper); }
+  td { padding: 0; border: 0; font-size: 15px; }
+  td:not(:last-child) { margin-bottom: 9px; }
+  td:not(:last-child)::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .activity-name { white-space: normal; font-size: 19px; }
+  .activity-name::before { display: none !important; }
+  .row-number { margin-left: 8px; }
+  .description { max-width: none; }
+  td:last-child { margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+  .register-button { display: inline-block; padding: 8px 0; }
+  .form-main { margin-top: 50px; }
+  .form-card { padding: 30px 20px; }
+  .form-card h1 { margin-bottom: 16px; }
+  .form-intro { line-height: 1.55; }
+  footer { padding-inline: 18px; }
+}
+
+@media (max-width: 380px) {
+  .topbar { padding-inline: 14px; }
+  .brand { font-size: 19px; }
+  .top-link { font-size: 12px; }
+  .hero { padding-inline: 16px; }
+  .activities-section { padding-inline: 14px; }
+  .form-main { padding-inline: 10px; }
+  .form-card { padding-inline: 16px; }
+}

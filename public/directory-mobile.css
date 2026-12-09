@@ -1,0 +1,23 @@
+/* Additional narrow-screen refinements for the professional directory. */
+@media (max-width: 560px) {
+  .hero { align-items: flex-start; flex-direction: column; gap: 22px; }
+  .hero-copy { max-width: none; }
+  .community-mark { align-self: center; width: 104px; min-width: 104px; }
+  h1 { font-size: clamp(2.15rem, 10vw, 3rem); }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .count { padding-bottom: 0; }
+  .category-filter { width: 100%; justify-content: space-between; }
+  .category-filter select { min-width: 0; width: 100%; }
+  .card-top { gap: 10px; }
+  .group { margin-inline-start: auto; }
+  .actions { gap: 8px; }
+  .action { flex: 1 1 auto; padding-inline: 10px; }
+}
+
+@media (max-width: 360px) {
+  main { width: calc(100% - 24px); }
+  .hero { padding-inline: 16px; }
+  .directory { padding-top: 32px; }
+  .card { padding: 16px; }
+  .group { font-size: .68rem; padding-inline: 7px; }
+}
